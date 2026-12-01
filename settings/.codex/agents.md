@@ -136,11 +136,15 @@
          - eg. upstream ecosystem/tooling behavior change
       3. solution
     - include concrete references (commit / PR / issue permalinks) for provenance
-  - link to a minimal repro when reporting a failure that needs a runnable example
-    - name the repo `repro-<primary-technology>[-<secondary-technology>]-<failure-or-error>` (eg. `repro-expo-vercel-esm-adapter-import-fails`)
-    - set the repo description to exactly `Reproduction for <issue URL>`
-    - include exact reproduction commands and expected and actual results in the readme
-    - archive the repo once the issue links to the completed repro
+  - include a minimal repro when reporting a failure
+    - use inline code blocks when the runnable code, exact commands, and expected and actual results fit in the report
+      - follow the [command output rules](#command-output)
+    - otherwise link to a minimal repro repo
+      - put the URL in the issue template's reproduction field if it has one
+      - name the repo `repro-<primary-technology>[-<secondary-technology>]-<failure-or-error>` (eg. `repro-expo-vercel-esm-adapter-import-fails`)
+      - set the repo description to exactly `Reproduction for <issue URL>`
+      - include exact reproduction commands and expected and actual results in the readme
+      - archive the repo once the issue links to the completed repro
   - place screenshots, videos, code permalinks, GitHub issue and PR links, and other media in the next paragraph after the prose they support, usually after a colon
     - do not collect media or code permalinks in a separate section
     - the preceding prose must explicitly refer to the media or code permalink
@@ -149,8 +153,34 @@
     - code and media should mostly refer to existing code and the problem, not the solution - the solution can be viewed in the PR diff
       - exception: "After" screenshots, videos, etc which are not directly observable from the code
     - for GitHub issues and PRs, put the bare URL on its own line as a bullet (eg. `- https://github.com/org/repo/issues/123`) so GitHub renders the title
-  - place all other links inline in the relevant sentence, working them naturally into the prose
+  - place links without a specific placement rule inline in the relevant sentence
     - do not collect links in a separate links area (eg. an area at the end of a paragraph)
+  - <a id="command-output"></a>command output in code blocks
+    - include the command and enough output to explain what happened
+    - prefer complete passages without omissions to preserve context
+    - if lines are omitted, mark each omission with `...`
+    - example 1
+      - bad:
+
+        ```bash
+        1 version does not meet the minimumReleaseAge constraint:
+          eslint-plugin-upleveled@3.0.0
+        Add to minimumReleaseAgeExclude in pnpm-workspace.yaml and proceed with the install? (y/N)
+        ```
+
+        - good:
+
+        ```bash
+        $ mkdir a && cd a
+
+        $ pnpm init <output if relevant>
+
+        $ pnpm add --save-dev eslint-config-upleveled@latest
+        Progress: resolved 0, reused 243, downloaded 1, added 0
+        1 version does not meet the minimumReleaseAge constraint:
+          eslint-plugin-upleveled@3.0.0
+        Add to minimumReleaseAgeExclude in pnpm-workspace.yaml and proceed with the install? (y/N)
+        ```
 - PR titles
   - max length 62 characters
 - PR descriptions
@@ -173,31 +203,6 @@
     - both the problem and solution paragraphs end with a `:` if they have the optional code block and/or media below
     - the 1st problem-solution section should cover the main problem
     - any following problem-solution sections should cover additional problems - the problem para should start with a prefix like "Also, "
-    - code blocks should be explanatory (incl. context eg. the command run) and not only include the error message
-      - prefer complete passages without omissions to preserve context
-      - if lines are omitted, mark each omission with `...`
-      - example 1
-        - bad:
-
-          ```bash
-          1 version does not meet the minimumReleaseAge constraint:
-            eslint-plugin-upleveled@3.0.0
-          Add to minimumReleaseAgeExclude in pnpm-workspace.yaml and proceed with the install? (y/N)
-          ```
-
-          - good:
-
-          ```bash
-          $ mkdir a && cd a
-
-          $ pnpm init <output if relevant>
-
-          $ pnpm add --save-dev eslint-config-upleveled@latest
-          Progress: resolved 0, reused 243, downloaded 1, added 0
-          1 version does not meet the minimumReleaseAge constraint:
-            eslint-plugin-upleveled@3.0.0
-          Add to minimumReleaseAgeExclude in pnpm-workspace.yaml and proceed with the install? (y/N)
-          ```
 
   - after the prose, add checked checkboxes for completed changes
     - checkbox items must follow the rules above for describing completed changes
