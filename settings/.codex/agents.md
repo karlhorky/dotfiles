@@ -136,6 +136,11 @@
          - eg. upstream ecosystem/tooling behavior change
       3. solution
     - include concrete references (commit / PR / issue permalinks) for provenance
+  - link to a minimal repro when reporting a failure that needs a runnable example
+    - name the repo `repro-<primary-technology>[-<secondary-technology>]-<failure-or-error>` (eg. `repro-expo-vercel-esm-adapter-import-fails`)
+    - set the repo description to exactly `Reproduction for <issue URL>`
+    - include exact reproduction commands and expected and actual results in the readme
+    - archive the repo once the issue links to the completed repro
   - place screenshots, videos, code permalinks, GitHub issue and PR links, and other media in the next paragraph after the prose they support, usually after a colon
     - do not collect media or code permalinks in a separate section
     - the preceding prose must explicitly refer to the media or code permalink
