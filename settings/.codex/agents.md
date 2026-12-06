@@ -25,6 +25,8 @@
 # Reasoning
 
 - reason from first principles and nearby conventions
+- avoid tautological reasoning: explain what prompted the change and which tradeoff favors the chosen approach
+  - if the same reason also supports an alternative, explain why the chosen approach fits better
 - ground your assertions in empirical proof
 - if you cannot find existing proof, create minimal artifacts (eg. scripts) which can create this proof
 - avoid rhetoric in your reasoning: report like a lab notebook, not an argument
