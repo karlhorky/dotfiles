@@ -199,6 +199,7 @@
     <optional code block and/or media>
     <optional solution breaking change paragraph, starting with "Breaking change: ", describing removed or changed existing behavior>
     <optional solution limitations paragraph, starting with "Limitations:", followed by a numbered list of known problems not fixed in the PR>
+    <optional solution paragraph, starting with "Hypothetical failure scenarios (not yet reproduced):", followed by a numbered list describing each scenario, how it was checked and what was observed>
     <optional solution alternatives paragraph, starting with "Alternatives considered:", followed by a numbered list of alternatives, each with a "Downside: " sub-bullet per reason it was not chosen>
     ```
 
@@ -211,6 +212,9 @@
     - omit routine validation (eg. testing, linting, type checking, builds) and derived changes (eg. generated `dist` files, synchronized sibling IDs), unless unusual or central to the change
     - keep checkbox items sentence-cased with uppercase starting letters (`- [x] Add ...`, not `- [x] add ...`)
     - checkbox items must be actionable: decide the action now instead of writing placeholders like `Consider ...`
+- code comments
+  - avoid periods in comments unless they contain multiple sentences, and avoid multiple sentences when possible
+  - use the label and numbered list format for hypothetical failure scenarios from the `PR descriptions` rules above
 - examples of bad and good prose
   - example 1: parallel structure and identical wording in code comments
     - bad:
@@ -235,7 +239,6 @@
 
 - never remove, shorten, or relocate existing code comments - preserve exact wording and placement to keep diffs small and avoid back-and-forth fixes
   - exceptions: a comment is no longer accurate, the user explicitly asks for a change to the comment, a linter/formatter fails without adjusting the comment
-- avoid periods in comments unless they contain multiple sentences, and avoid multiple sentences when possible
 - when using an empty `catch` block, add a comment in the form `// Swallow error <error description>`
 - TS
   - `function` keyword instead of `const` arrow functions (exception: inline handlers)
