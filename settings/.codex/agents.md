@@ -214,7 +214,7 @@
     - checkbox items must be actionable: decide the action now instead of writing placeholders like `Consider ...`
 - code comments
   - avoid periods in comments unless they contain multiple sentences, and avoid multiple sentences when possible
-  - use the label and numbered list format for hypothetical failure scenarios from the `PR descriptions` rules above
+  - for hypothetical failure scenarios, use the label and numbered list format from the `PR descriptions` rules above
 - examples of bad and good prose
   - example 1: parallel structure and identical wording in code comments
     - bad:
