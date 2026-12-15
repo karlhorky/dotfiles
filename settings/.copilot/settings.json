@@ -1,3 +1,4 @@
 {
-  "defaultPermissionMode": "assisted"
+  "defaultPermissionMode": "assisted",
+  "includeCoAuthoredBy": false
 }
